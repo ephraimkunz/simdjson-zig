@@ -107,7 +107,7 @@ The benchmarks below were all performed on an Apple M1 Pro with 32 GB RAM.
 This benchmark starts a new process, reads a JSON file from stdin into an in-memory buffer, validates it using either simdjson `validate` or standard library `validate`, and returns `true` or `false` depending on if it's valid to stdout.
 Validate basically parses the entire JSON file and return an error if one was encountered during parsing. All JSON files tested are valid.
 This benchmark is repeated across multiple files of various sizes. Because it involves process launch and teardown, reading from the filesystem, and allocating
-memory, it's a more realistic example of how long it would take to read and parse a JSON file than a "hot loop" JSON parse microbenchmark (see below).
+memory, it's likely a more realistic example of how long it would take to read and parse a JSON file on disk than a "hot loop" JSON parse microbenchmark (see below).
 
 ![Validate memory usage](benchmarking/validate_memory.png)
 ![Validate speed](benchmarking/validate.png)
