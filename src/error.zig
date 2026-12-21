@@ -32,6 +32,7 @@ pub const SimdjsonError = error{
     TrailingContent,
     OutOfCapacity,
     UnknownField,
+    UnclosedComment,
     /// Code we don't recognize (newer simdjson than the binding)
     Unknown,
 };
@@ -72,6 +73,7 @@ const SimdjsonErrorCode = enum(c_int) {
     trailing_content,
     out_of_capacity,
     unknown_field,
+    unclosed_comment,
     _,
 };
 
@@ -112,6 +114,7 @@ pub fn check(code: c_int) SimdjsonError!void {
         .trailing_content => error.TrailingContent,
         .out_of_capacity => error.OutOfCapacity,
         .unknown_field => error.UnknownField,
+        .unclosed_comment => error.UnclosedComment,
         _ => error.Unknown,
     };
 }

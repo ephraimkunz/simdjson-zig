@@ -42,7 +42,7 @@ pub fn main(init: std.process.Init) !void {
 See the [examples](examples/) directory for more examples.
 
 ## Features
-The library wraps simdjson version [5.3.0](https://github.com/simdjson/simdjson/releases/tag/v5.3.0).
+The library wraps simdjson version [5.5.0](https://github.com/simdjson/simdjson/releases/tag/v5.5.0).
 
 Many simdjson features are supported:
 
