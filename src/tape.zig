@@ -26,7 +26,7 @@ pub const TapeParser = struct {
 
     // Sentinel value that is used to generate errors if deinit is not called in debug allocators, which the inner sj_parser
     // can't because allocations / frees / leaks happen on the C++ side which isn't hooked into Zig's allocators.
-    memory_warning: []u8,
+    memory_warning: *u8,
     allocator: std.mem.Allocator,
 
     pub const Options = struct {
@@ -63,7 +63,7 @@ pub const TapeParser = struct {
         return .{
             .inner = inner.?,
             .zero_copy = options.zero_copy,
-            .memory_warning = allocator.alloc(u8, 1) catch |e| {
+            .memory_warning = allocator.create(u8) catch |e| {
                 switch (e) {
                     error.OutOfMemory => return error.MemAlloc,
                 }
@@ -74,7 +74,7 @@ pub const TapeParser = struct {
 
     pub fn deinit(self: TapeParser) void {
         sj.sj_parser_free(self.inner);
-        self.allocator.free(self.memory_warning);
+        self.allocator.destroy(self.memory_warning);
     }
 };
 
